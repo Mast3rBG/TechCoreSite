@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TechCore - Store</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: linear-gradient(to bottom, #333 50%, #888 50%); margin: 0; color: white; min-height: 100vh; font-family: sans-serif; }
+        .store-layout { display: flex; padding: 20px; }
+        .sidebar { width: 140px; border: 2px solid black; padding: 20px; display: flex; flex-direction: column; gap: 15px; background: rgba(0,0,0,0.3); }
+        .main-content { flex-grow: 1; padding: 0 40px; text-align: center; }
+        .search-bar-wrap { background: white; border-radius: 25px; padding: 10px 20px; width: 50%; margin: 0 auto 40px; display: flex; align-items: center; }
+        .search-bar-wrap input { border: none; width: 100%; outline: none; padding-left: 10px; font-size: 16px; }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; }
+        .item-card { text-align: center; }
+        .item-pic { width: 80px; height: 80px; border: 2px solid white; border-radius: 50%; margin: 0 auto 10px; background: #444; }
+        .price-tag { background: #555; border: 1px solid black; border-radius: 8px; color: #2ecc71; font-weight: bold; width: 70px; margin: 5px auto; padding: 3px; }
+    </style>
+</head>
+<body>
+    <header style="display: flex; justify-content: space-between; padding: 20px; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <img src="TechCore.jpg" alt="Logo" style="width: 50px; height: 50px; border-radius: 50%; border: 1px solid white;">
+            <a href="home.html" class="btn">Back</a>
+        </div>
+        <div style="border: 2px solid white; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; background: #444;">👤</div>
+    </header>
+
+    <div class="store-layout">
+        <aside class="sidebar">
+            <button class="btn" onclick="show('Skins')">Skins</button>
+            <button class="btn" onclick="show('Models')">Models</button>
+            <button class="btn" onclick="show('Mounts')">Mounts</button>
+        </aside>
+
+        <main class="main-content">
+            <div class="search-bar-wrap">
+                <span style="color: black;">🔍</span>
+                <input type="text" id="store-search" onkeyup="filter()" placeholder="Search items...">
+            </div>
+
+            <div class="grid" id="display-grid"></div>
+        </main>
+    </div>
+
+    <script>
+        const storeData = {
+            'Skins': [{n:"Neon Red",p:"Free"}, {n:"Neon Blue",p:"Free"}, {n:"Chrome",p:"Free"}, {n:"Gold",p:"Free"}],
+            'Models': [{n:"Striker v1",p:"Free"}, {n:"Defender v1",p:"$5"}, {n:"Titan v4",p:"$15"}, {n:"Scout v2",p:"Free"}],
+            'Mounts': [{n:"Drill",p:"Free"}, {n:"Sword",p:"Free"}, {n:"Shield",p:"Free"}, {n:"Laser",p:"Free"}]
+        };
+
+        function show(cat) {
+            const grid = document.getElementById('display-grid');
+            grid.innerHTML = "";
+            storeData[cat].forEach(item => {
+                grid.innerHTML += `
+                    <div class="item-card">
+                        <div class="item-pic"></div>
+                        <p class="name" style="margin:0;">${item.n}</p>
+                        <div class="price-tag">${item.p}</div>
+                    </div>`;
+            });
+        }
+
+        function filter() {
+            let val = document.getElementById('store-search').value.toLowerCase();
+            let items = document.getElementsByClassName('item-card');
+            for (let i = 0; i < items.length; i++) {
+                let name = items[i].querySelector('.name').innerText.toLowerCase();
+                items[i].style.display = name.includes(val) ? "block" : "none";
+            }
+        }
+        show('Skins');
+    </script>
+</body>
+</html>

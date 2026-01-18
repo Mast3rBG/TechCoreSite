@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TechCore - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: linear-gradient(to bottom, #333 50%, #888 50%); margin: 0; color: white; height: 100vh; font-family: sans-serif; }
+        header { display: flex; justify-content: space-between; padding: 20px; align-items: flex-start; }
+        .side-nav { display: flex; flex-direction: column; gap: 10px; width: 120px; }
+        .logo-section { text-align: center; flex-grow: 1; }
+        /* This displays your TechCore.jpg file */
+        .logo-img { width: 100px; height: 100px; border-radius: 50%; border: 2px solid white; object-fit: cover; }
+        .hero-box { border: 3px solid black; background: #555; width: 60%; margin: 20px auto; padding: 50px; text-align: center; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="side-nav">
+            <a href="store.html" class="btn">Store</a>
+            <button class="btn">About</button>
+            <button class="btn">Plugin</button>
+        </div>
+        
+        <div class="logo-section">
+            <img src="TechCore.jpg" alt="TechCore Logo" class="logo-img">
+            <h1 style="margin: 10px 0 0 0;">Welcome to <span style="color:#4a90e2;">TechCore</span></h1>
+        </div>
+
+        <div style="text-align: right; width: 120px;">
+            <div style="border: 2px solid white; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; margin-left: auto; background: #444;">👤</div>
+            <p id="user-display" style="font-weight: bold; margin: 5px 0;"></p>
+            <a href="login.html" id="auth-btn" class="btn" style="font-size: 12px; padding: 5px 10px;">Sign up</a>
+        </div>
+    </header>
+
+    <div class="hero-box">
+        <h2 style="text-decoration: underline;">Description about the website and Plugin</h2>
+        <p>Adding skins, models and adds on to your plugin to make your experience more enjoyable and fun.</p>
+    </div>
+
+    <script>
+        const user = localStorage.getItem('username');
+        if (user) {
+            document.getElementById('user-display').innerText = user;
+            const btn = document.getElementById('auth-btn');
+            btn.innerText = "Logout";
+            btn.href = "#";
+            btn.onclick = function() {
+                localStorage.removeItem('username');
+                window.location.href = "home.html"; // Redirects to your specific filename
+            };
+        }
+    </script>
+</body>
+</html>
